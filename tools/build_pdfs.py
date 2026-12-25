@@ -68,7 +68,7 @@ def footer(canvas,doc):
     canvas.drawRightString(A4[0]-36,23,str(doc.page))
 
 def build(path,title,sections):
-    story=[p(html.escape(title),'title'),p('2026年10月7日 更新 / BANTEX','small'),p('全ての新規顧客BOTで、今回の作成手順に統一します。'),p('BANTEXで調査・BOT作成 → 全設定を保存・確認 → お客様専用URLを案内 → お客様がInstagramを承認 → BANTEXが接続確認 → 確認後にLINEを配布','note'),p('操作画面・コピー用の挨拶・最新手順：<a href="'+BASE+'murakami.html" color="#157349">'+BASE+'murakami.html</a>','small'),p('PDFの挨拶表示では絵文字を省いています。LINE登録用にはWebのコピーボタンまたは標準テキストを使ってください。','small')]
+    story=[p(html.escape(title),'title'),p('2026年12月26日 更新 / BANTEX','small'),p('全ての新規顧客BOTで、今回の作成手順に統一します。'),p('BANTEXで調査・BOT作成 → 全設定を保存・確認 → お客様専用URLを案内 → お客様がInstagramを承認 → BANTEXが接続確認 → 確認後にLINEを配布','note'),p('操作画面・コピー用の挨拶・最新手順：<a href="'+BASE+'murakami.html" color="#157349">'+BASE+'murakami.html</a>','small'),p('PDFの挨拶表示では絵文字を省いています。LINE登録用にはWebのコピーボタンまたは標準テキストを使ってください。','small')]
     for sec in sections:
         if path.name=='customer.pdf' and sec['id']=='use':
             story.append(PageBreak())
@@ -96,7 +96,7 @@ def build(path,title,sections):
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     reader=PdfReader(str(path))
     text='\n'.join(page.extract_text() or '' for page in reader.pages)
-    assert '2026年10月7日' in text
+    assert '2026年12月26日' in text
     assert 'お客様がInstagramを承認' in text
     assert '\u25a0' not in text
     return {'file':path.name,'pages':len(reader.pages),'bytes':path.stat().st_size}

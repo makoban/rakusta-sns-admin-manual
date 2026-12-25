@@ -1,10 +1,10 @@
 {
-  "version": "2026-10-07",
+  "version": "2026-12-26",
   "pdfs": [
     {
       "file": "admin.pdf",
-      "pages": 7,
-      "bytes": 123725
+      "pages": 8,
+      "bytes": 125343
     },
     {
       "file": "customer.pdf",
@@ -13,8 +13,8 @@
     },
     {
       "file": "complete.pdf",
-      "pages": 8,
-      "bytes": 127377
+      "pages": 9,
+      "bytes": 128988
     }
   ]
 }
