@@ -53,9 +53,9 @@ CREATE_LINE = section('line-create','02 店舗専用LINEを新しく作る',
     note('Instagramアカウント1つに、新しい専用LINE BOTを1つ作ります。既存の他店舗BOTを流用・共用しません。AIで作業する場合も、画面で必要な規約同意や権限付与の確認は省略しません。'))
 
 API = section('line-api','03 Messaging APIとWebhookを設定する',
-    steps('新しいLINEの「設定」→「Messaging API」→「Messaging APIを利用する」を開き、既存Provider「BANTEX」を選ぶ。','<a href="https://developers.line.biz/console/" target="_blank" rel="noopener">LINE Developers</a>で「BANTEX」→今作った店舗のチャネルを開く。','「Messaging API設定」でWebhook URLを下の値にし、「Webhookの利用」「Webhookの再送」「エラーの統計情報」をONにする。','「検証」を押して「成功」を確認する。チャネル基本設定のChannel ID・Channel secretを新規契約フォームへ直接登録する。')+
+    steps('新しいLINEの「設定」→「Messaging API」→「Messaging APIを利用する」を開き、既存Provider「BANTEX」を選ぶ。','<a href="https://developers.line.biz/console/" target="_blank" rel="noopener">LINE Developers</a>で「BANTEX」→今作った店舗のチャネルを開く。','「Messaging API設定」でWebhook URLを下の値にし、「Webhookの利用」「Webhookの再送」「エラーの統計情報」をONにする。','「検証」を押して「成功」を確認する。同じ「Messaging API設定」の一番下で「チャネルアクセストークン（長期）」を発行する。発行済みならその値を使い、「再発行」は押さない。','チャネル基本設定のChannel ID・Channel secretと、発行した長期トークンを、新規契約フォームへ直接登録する。')+
     table(('Provider','BANTEX'),('Webhook URL','<code class="technical">https://kokotomo-toc-bot.onrender.com/callback</code>'),('プライバシーポリシー','<a class="technical" href="https://www.bantex.jp/privacy.html">https://www.bantex.jp/privacy.html</a>'),('利用規約','<a class="technical" href="https://www.bantex.jp/terms.html">https://www.bantex.jp/terms.html</a>'))+
-    note('アクセストークンはココトモの新規契約登録時に自動発行されます。Channel secret・token・パスワード・認証コードは、マニュアル、チャット、メール、公開スクリーンショットへ載せません。Provider BANTEXが出ない場合は管理権限を確認します。'))
+    note('アクセストークンは自動発行されません。必ず期限のない「長期」を使います。期限付きや別チャネルのトークンは登録時に止まります。Channel secret・token・パスワード・認証コードは、マニュアル、チャット、メール、公開スクリーンショットへ載せません。Provider BANTEXが出ない場合は管理権限を確認します。'))
 
 HELLO = section('greeting','04 「LINEに送るだけ」の挨拶を登録する',
     steps('LINE Official Account Managerの「あいさつメッセージ」を開く。LINE Developersの挨拶「編集」からも同じ設定画面へ進める。','初期の「最新情報を配信します」という定型文を、下の標準本文に置き換えて保存する。','「はじめて友だち追加されたときにのみ送信」をONにする。','「設定」→「応答設定」で下の状態に揃える。','ページを再読込し、本文・初回のみ送信・あいさつON・Webhook ONを確認する。')+
@@ -67,7 +67,7 @@ PROFILE = section('line-profile','05 LINEの店舗プロフィールを公開す
     note('責任者名、営業時間、定休日、支払方法、予算など、確認できていない情報を埋めるために推測しません。'))
 
 CONTRACT = section('registration','06 ココトモで新規契約を登録する',
-    steps('<a href="https://kokotomo-sns.bantex.jp/sns-admin/onboarding" target="_blank" rel="noopener">ココトモの新規契約センター</a>をBANTEX管理者で開く。','予約投稿枠を1日1枠、月間総投稿上限を31回にする。新しく作った専用LINEであること、Provider BANTEXであることを確認してチェックする。','専用チャネルのChannel ID・Channel secretを保護された入力欄へ直接登録する。','作成を実行し、token発行・Webhook設定・疎通確認の成功、店舗ID、お客様専用画面の発行を確認する。','管理画面で店舗名、予定するInstagramユーザー名とプロフィールURLを登録し、次の店舗設定へ進む。')+
+    steps('<a href="https://kokotomo-sns.bantex.jp/sns-admin/onboarding" target="_blank" rel="noopener">ココトモの新規契約センター</a>をBANTEX管理者で開く。','予約投稿枠を1日1枠、月間総投稿上限を31回にする。新しく作った専用LINEであること、Provider BANTEXであることを確認してチェックする。','専用チャネルのChannel ID・Channel secret・チャネルアクセストークン（長期）を保護された入力欄へ直接登録する。','作成を実行し、長期トークンの確認・Webhook設定・疎通確認の成功、店舗ID、お客様専用画面の発行を確認する。','管理画面で店舗名、予定するInstagramユーザー名とプロフィールURLを登録し、次の店舗設定へ進む。')+
     note('初期フォームにない項目は、登録後の店舗画面で保存します。「登録できた」だけで設定完了とはしません。料金・請求条件は顧客との合意に従い、投稿枠の設定から新たな支払いや有料契約を発生させません。'))
 
 SETTINGS = section('settings','07 投稿・通知・編集の初期値を揃える',
